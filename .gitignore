@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local GitHub repo hygiene manifests & rollback logs (never commit client repo lists)
+.agents/skills/github-repo-hygiene/.local/

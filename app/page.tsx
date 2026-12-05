@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SiFacebook, SiYoutube, SiX } from "react-icons/si";
+import { SiFacebook, SiGithub, SiYoutube, SiX } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 import {
   ArrowUpRight,
@@ -53,14 +53,20 @@ const STATUSES = [
 
 const SOCIAL_LINKS = [
   {
-    icon: <SiFacebook size={16} />,
-    href: "https://web.facebook.com/ArcTechSolutions25",
-    label: "ArcTech FB",
+    icon: <SiGithub size={16} />,
+    href: UNIFIED_DATA.identity.github,
+    label: "GitHub",
+    featured: true,
   },
   {
     icon: <FaLinkedin size={16} />,
     href: "https://www.linkedin.com/in/noaligpitan26/",
     label: "LinkedIn",
+  },
+  {
+    icon: <SiFacebook size={16} />,
+    href: "https://web.facebook.com/ArcTechSolutions25",
+    label: "ArcTech FB",
   },
   {
     icon: <SiYoutube size={16} />,
@@ -242,12 +248,10 @@ export default function Home() {
                     </p>
                   </motion.div>
 
-                  {/* Compact single-pill status on desktop when shrunk; full 2-box grid on mobile & expanded */}
+                  {/* Compact single-pill status on desktop when shrunk; full availability box on mobile & expanded */}
                   <div
                     className={
-                      isCompactSidebar
-                        ? "grid grid-cols-2 gap-2.5 w-full lg:hidden"
-                        : "grid grid-cols-2 gap-2.5 w-full"
+                      isCompactSidebar ? "w-full lg:hidden" : "w-full"
                     }
                   >
                     <div className="px-3 py-2 bg-slate-900/85 border border-slate-700/70 text-center backdrop-blur-md relative overflow-hidden h-14 flex flex-col justify-center rounded-lg">
@@ -268,15 +272,6 @@ export default function Home() {
                           </motion.p>
                         </AnimatePresence>
                       </div>
-                    </div>
-
-                    <div className="px-3 py-2 bg-slate-900/85 border border-slate-700/70 text-center backdrop-blur-md h-14 flex flex-col justify-center rounded-lg">
-                      <p className="text-[10px] text-slate-400 font-medium mb-0.5">
-                        Time Zone
-                      </p>
-                      <p className="font-mono text-xs font-semibold text-slate-100">
-                        {UNIFIED_DATA.identity.location}
-                      </p>
                     </div>
                   </div>
 
@@ -341,11 +336,11 @@ export default function Home() {
                 ))}
               </div>
 
-              {/* SOCIAL ACCOUNTS: horizontal swipe on mobile, compact 4-icon strip when shrunk on desktop, 2x2 labeled grid on Mission */}
+              {/* SOCIAL ACCOUNTS: horizontal swipe on mobile, compact 5-icon strip when shrunk on desktop, featured GitHub + 2x2 grid on Mission */}
               <div
                 className={`flex gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0 ${
                   isCompactSidebar
-                    ? "lg:grid lg:grid-cols-4 lg:gap-1.5"
+                    ? "lg:grid lg:grid-cols-5 lg:gap-1.5"
                     : "lg:grid lg:grid-cols-2"
                 }`}
               >
@@ -362,32 +357,30 @@ export default function Home() {
                     className={`shrink-0 whitespace-nowrap border border-slate-700/65 bg-slate-900/85 hover:bg-slate-800/90 hover:border-sky-400/55 backdrop-blur-md flex items-center group transition-all rounded-lg ${
                       isCompactSidebar
                         ? "px-3.5 py-2.5 gap-2.5 lg:px-0 lg:py-2.5 lg:justify-center"
-                        : "px-3.5 lg:px-3 py-2.5 gap-2.5"
+                        : `px-3.5 lg:px-3 py-2.5 gap-2.5 ${social.featured ? "lg:col-span-2 lg:justify-between" : ""}`
                     }`}
                   >
-                    <div className="text-sky-400 group-hover:text-amber-400 transition-colors shrink-0">
-                      {social.icon}
-                    </div>
-                    <span
-                      className={`text-xs font-semibold text-slate-200 group-hover:text-white transition-colors ${
-                        isCompactSidebar ? "lg:hidden" : ""
-                      }`}
-                    >
-                      {social.label}
+                    <span className="flex items-center gap-2.5">
+                      <span className="text-sky-400 group-hover:text-amber-400 transition-colors shrink-0">
+                        {social.icon}
+                      </span>
+                      <span
+                        className={`text-xs font-semibold text-slate-200 group-hover:text-white transition-colors ${
+                          isCompactSidebar ? "lg:hidden" : ""
+                        }`}
+                      >
+                        {social.label}
+                      </span>
                     </span>
+                    {social.featured && !isCompactSidebar && (
+                      <span className="hidden lg:inline-flex items-center gap-1 font-mono text-[11px] text-slate-400 group-hover:text-sky-300 transition-colors">
+                        @Noah202226
+                        <ArrowUpRight size={13} />
+                      </span>
+                    )}
                   </motion.a>
                 ))}
               </div>
-
-              {/* Compact Timezone Footer Chip (Desktop Compact Mode Only) */}
-              {isCompactSidebar && (
-                <div className="hidden lg:flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-900/75 border border-slate-800 font-mono text-[10px] text-slate-400">
-                  <span>TZ</span>
-                  <span className="text-slate-200 font-semibold">
-                    {UNIFIED_DATA.identity.location}
-                  </span>
-                </div>
-              )}
             </div>
           </aside>
 
@@ -630,31 +623,35 @@ export default function Home() {
 
                   {activeSection === "projects" && (
                     <div className="space-y-5">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
                           <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-50 tracking-tight">
-                            Active Deployments
+                            Top Projects
                           </h2>
                           <p className="text-sm text-slate-400 mt-1">
                             Real operational software shipped to replace manual
                             workflows.
                           </p>
                         </div>
-                        <span className="font-mono text-xs font-medium text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2.5 py-1 rounded-md">
-                          Case Studies
-                        </span>
+                        <a
+                          href={UNIFIED_DATA.identity.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/75 border border-slate-700/75 hover:border-sky-400/55 text-xs font-semibold text-slate-200 hover:text-sky-200 transition-all shrink-0"
+                        >
+                          <SiGithub size={14} className="text-sky-400" />
+                          <span>View GitHub</span>
+                          <ArrowUpRight size={14} />
+                        </a>
                       </div>
                       <div className="space-y-4">
                         {UNIFIED_DATA.projects.map((p) => (
-                          <motion.a
+                          <motion.div
                             key={p.name}
-                            href={p.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             whileHover={{ y: -2 }}
-                            className="p-5 rounded-xl border border-slate-700/65 bg-slate-800/55 hover:bg-slate-800/80 hover:border-sky-400/50 cursor-pointer transition-all flex flex-col gap-3.5 group"
+                            className="p-5 rounded-xl border border-slate-700/65 bg-slate-800/55 hover:bg-slate-800/80 hover:border-sky-400/50 transition-all flex flex-col gap-3.5 group"
                           >
-                            <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
                               <div className="flex flex-wrap items-center gap-2.5">
                                 <span className="font-display text-lg font-bold text-slate-50 group-hover:text-sky-300 transition-colors">
                                   {p.name}
@@ -666,10 +663,28 @@ export default function Home() {
                                   {p.tech}
                                 </span>
                               </div>
-                              <span className="inline-flex items-center gap-1 text-amber-300 group-hover:text-amber-200 font-semibold text-xs sm:text-sm shrink-0">
-                                Live Demo
-                                <ArrowUpRight size={15} />
-                              </span>
+                              <div className="flex items-center gap-2 shrink-0">
+                                {p.repo && (
+                                  <a
+                                    href={p.repo}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/85 border border-slate-700/75 hover:border-sky-400/60 text-slate-200 hover:text-sky-200 font-semibold text-xs transition-all"
+                                  >
+                                    <SiGithub size={13} />
+                                    <span>Code</span>
+                                  </a>
+                                )}
+                                <a
+                                  href={p.link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/45 hover:bg-amber-500/25 text-amber-300 hover:text-amber-200 font-semibold text-xs transition-all"
+                                >
+                                  <span>Live Demo</span>
+                                  <ArrowUpRight size={14} />
+                                </a>
+                              </div>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm leading-relaxed">
@@ -697,7 +712,7 @@ export default function Home() {
                               </span>
                               {p.impact}
                             </p>
-                          </motion.a>
+                          </motion.div>
                         ))}
                       </div>
                     </div>

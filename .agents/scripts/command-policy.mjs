@@ -45,6 +45,26 @@ try {
       reason:
         "Blocked by command-policy: git reset --hard is blocked to prevent losing local work.",
     },
+    {
+      pattern: /\bgh\s+repo\s+(delete|rename|archive|unarchive)\b/i,
+      reason:
+        "Blocked by command-policy: Destructive or structural GitHub repo actions (delete/rename/archive) are disabled to protect client and personal deployments.",
+    },
+    {
+      pattern: /\bgh\s+repo\s+edit\b[^\n|;&]*--visibility(?:=|\s+)public\b/i,
+      reason:
+        "Blocked by command-policy: Switching a repository to PUBLIC via agent is blocked to prevent accidental client code exposure. Do this manually in GitHub UI.",
+    },
+    {
+      pattern: /\bgh\s+(secret|variable)\s+delete\b/i,
+      reason:
+        "Blocked by command-policy: Deleting GitHub secrets or variables is blocked.",
+    },
+    {
+      pattern: /\bgh\s+api\b[^\n|;&]*(?:-X|--method)(?:=|\s+)DELETE\b/i,
+      reason:
+        "Blocked by command-policy: HTTP DELETE calls via GitHub API are blocked.",
+    },
   ];
 
   for (const rule of denyRules) {
@@ -64,6 +84,19 @@ try {
     {
       pattern: /\b(remove-item|rm\s+-rf|del\s+)\b/i,
       reason: "Confirm deleting files or folders from the workspace.",
+    },
+    {
+      pattern: /\bgh-repo-visibility\.mjs\b[^\n|;&]*--apply\b/i,
+      reason:
+        "Confirm applying GitHub repository visibility changes (public -> private).",
+    },
+    {
+      pattern: /\bgh\s+repo\s+(edit|create)\b/i,
+      reason: "Confirm modifying or creating a GitHub repository.",
+    },
+    {
+      pattern: /\bgh\s+api\b[^\n|;&]*(?:-X|--method)(?:=|\s+)(POST|PATCH|PUT)\b/i,
+      reason: "Confirm mutating GitHub API request.",
     },
   ];
 
@@ -101,6 +134,8 @@ try {
     /^git\s+log(?:\s+(?:-n\s*\d+|-\d+|--oneline|--stat|--no-decorate|--decorate))*$/i,
     /^git\s+ls-files(?:\s+(?:--others|-o|--exclude-standard|--modified|-m|--cached|-c|--deleted|-d))*$/i,
     /^node\s+\.agents[\\/]scripts[\\/]build-and-push\.mjs\s+(?:"[^"`$\r\n]+"|'[^'`$\r\n]+')$/i,
+    /^gh\s+auth\s+status$/i,
+    /^node\s+\.agents[\\/]skills[\\/]github-repo-hygiene[\\/]scripts[\\/]gh-repo-visibility\.mjs\s+--dry-run(?:\s+(?:--batch\s+(?:client|cleanup|all-private)|--repo\s+[a-z0-9._-]+))?$/i,
   ];
 
   const isSafeSegment = (seg) =>
@@ -112,8 +147,12 @@ try {
     if (/^git\s+branch\b/i.test(seg)) return "command(git branch --show-current)";
     if (/^git\s+log\b/i.test(seg)) return "command(git log)";
     if (/^git\s+ls-files\b/i.test(seg)) return "command(git ls-files)";
+    if (/^gh\s+auth\s+status$/i.test(seg)) return "command(gh auth status)";
     if (/^node\s+\.agents[\\/]scripts[\\/]build-and-push\.mjs\b/i.test(seg)) {
       return "command(node .agents/scripts/build-and-push.mjs)";
+    }
+    if (/^node\s+\.agents[\\/]skills[\\/]github-repo-hygiene[\\/]scripts[\\/]gh-repo-visibility\.mjs\b/i.test(seg)) {
+      return "command(node .agents/skills/github-repo-hygiene/scripts/gh-repo-visibility.mjs)";
     }
     return `command(${seg})`;
   }

@@ -1,0 +1,19 @@
+{
+  "owner": "YOUR_GITHUB_USERNAME",
+  "protected_never_touch": [
+    "your-portfolio-repo",
+    "YOUR_GITHUB_USERNAME"
+  ],
+  "keep_public": [
+    "flagship-demo-repo",
+    "open-source-starter-template"
+  ],
+  "batches": {
+    "client": [
+      "example-client-app"
+    ],
+    "cleanup": [
+      "example-old-tutorial-repo"
+    ]
+  }
+}

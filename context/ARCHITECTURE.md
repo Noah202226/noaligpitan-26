@@ -64,6 +64,7 @@ noaligpitan-dev26/
 │       ├── debug-ai-chat/SKILL.md          # Workflow: diagnose AI providers, models & streams
 │       ├── health-check/SKILL.md           # Workflow: pre-deploy tsc, eslint & repo audit
 │       ├── explain-flow/SKILL.md           # Workflow: trace & explain any app flow visually
+│       ├── github-repo-hygiene/SKILL.md    # Workflow: guarded GitHub visibility hygiene (dry-run, protected locks, gitignored .local/)
 │       └── git-commit-push/SKILL.md        # Workflow: scan diff, clickable commit msg picker, approve & push
 ├── app/
 │   ├── layout.tsx                          # Root layout, Geist fonts, SEO metadata

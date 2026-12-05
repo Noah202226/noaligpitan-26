@@ -6,9 +6,9 @@
 
 ## P1 — Critical for Recruiters & Job Applications
 
-- [ ] **Add GitHub Profile & Project Source Code Links**
-  - Add GitHub to `SOCIAL_LINKS` in `app/page.tsx` (URL needed from Noa).
-  - Add optional `repo` links to each project in `app/lib/data.js` and render a `Code` / `GitHub` button alongside `Live Demo` on project cards.
+- [x] **Add GitHub Profile & Project Source Code Links**
+  - Added GitHub (`https://github.com/Noah202226`) to `SOCIAL_LINKS` & Projects header in `app/page.tsx` and `UNIFIED_DATA.identity.github`.
+  - Added `repo` links to `UNIFIED_DATA.projects` in `app/lib/data.js` (synced with `getAiKnowledgeBase()`) and rendered sibling `Code` + `Live Demo` buttons on project cards.
 - [ ] **Add 1-Click Resume (PDF) Download + Direct Email Contact**
   - Place PDF resume in `public/` (e.g., `public/Noa-Ligpitan-Resume.pdf`) and add a `Download CV` button in the Identity column (`app/page.tsx`) and `SolutionsPanel.tsx`.
   - Add a direct `mailto:` email link + 1-click Copy Email button (and optionally a lightweight Contact / Hire Me form via Resend or Formspree).

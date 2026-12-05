@@ -6,6 +6,7 @@ export const UNIFIED_DATA = {
     role: "Full-Stack Developer & Business Automation Architect",
     experience_years: "4+",
     location: "GMT+8 (PHL)",
+    github: "https://github.com/Noah202226",
     philosophy:
       "Solving Complex Chaos. Architecting solutions that eliminate business friction and increase revenue through smart automation.",
     summary:
@@ -223,16 +224,29 @@ export const UNIFIED_DATA = {
   ],
   projects: [
     {
-      name: "Dental Clinic",
-      category: "Healthcare Operations",
-      tech: "NEXT.JS / APPWRITE / ZUSTAND / PWA",
+      name: "Cliniqly Dental",
+      category: "Multi-Branch Dental SaaS",
+      tech: "NEXT.JS / TYPESCRIPT / APPWRITE / ZUSTAND / PWA",
       problem:
-        "Paper-based patient charts and manual payment ledgers slowed down front-desk operations.",
+        "Growing dental clinics struggled to coordinate patient records, appointments, and billing across multiple branches using disconnected spreadsheets and manual front-desk trackers.",
       solution:
-        "Built an installable PWA with structured patient history records, treatment logs, and payment tracking.",
+        "Architected a multi-branch dental management SaaS with integrated online appointment booking, centralized patient charting, treatment logs, and real-time branch operations.",
       impact:
-        "Digitized dental patient histories and payment tracking, reducing manual bookkeeping hours.",
-      link: "https://dental-clinic-v3-arctech.vercel.app/",
+        "Unified multi-branch clinic scheduling, patient histories, and billing into one production SaaS platform.",
+      link: "https://cliniqly-dental.vercel.app/",
+    },
+    {
+      name: "ArcRails",
+      category: "AI Harness & Rules Vault",
+      tech: "NEXT.JS 16 / TYPESCRIPT / CONVEX / SHADCN UI",
+      problem:
+        "AI system prompts, agent skills (SKILL.md), project rules (AGENTS.md, .cursorrules), and MCP setups get scattered across repositories and lost between builds.",
+      solution:
+        "Built a centralized AI harnessing vault to organize, render (Markdown & Mermaid), copy, and export reusable agent rules and workflows — supporting Convex Cloud, self-hosted Convex, and local browser mode.",
+      impact:
+        "Standardizes reusable AI agent instructions, skills, and workflow templates across client and personal projects with instant export.",
+      link: "https://arcrails.vercel.app",
+      repo: "https://github.com/Noah202226/arcrails",
     },
     {
       name: "RAKAPE",
@@ -245,6 +259,7 @@ export const UNIFIED_DATA = {
       impact:
         "Full-stack e-commerce and CMS platform with real-time menu management.",
       link: "https://ra-kape.vercel.app/",
+      repo: "https://github.com/Noah202226/ra-kape",
     },
     {
       name: "LuckyZDelicacies",
@@ -257,6 +272,7 @@ export const UNIFIED_DATA = {
       impact:
         "Streamlined order management and automated instant email notifications for both clients and owner.",
       link: "https://luckyz-delicacies.vercel.app/",
+      repo: "https://github.com/Noah202226/luckyz-delicacies",
     },
   ],
   credentials: [
@@ -605,6 +621,7 @@ export const getAiKnowledgeBase = () => {
   return `
     NAME: ${UNIFIED_DATA.identity.name}
     ROLE: ${UNIFIED_DATA.identity.role}
+    GITHUB: ${UNIFIED_DATA.identity.github}
     SUMMARY: ${UNIFIED_DATA.identity.summary}
     PHILOSOPHY: ${UNIFIED_DATA.identity.philosophy}
     TECH STACK: ${JSON.stringify(UNIFIED_DATA.stack)}
@@ -613,7 +630,7 @@ export const getAiKnowledgeBase = () => {
     DELIVERY PROCESS: ${UNIFIED_DATA.process_steps.map((p) => `${p.step} ${p.title}: ${p.detail}`).join(" -> ")}
     AI WORKFLOW & CONTEXT ENGINEERING: ${UNIFIED_DATA.ai_workflow.headline} - ${UNIFIED_DATA.ai_workflow.tagline} Layers: ${UNIFIED_DATA.ai_workflow.layers.map((l) => `${l.index} ${l.title} (${l.path}): ${l.summary}`).join(" | ")}. Skills: ${UNIFIED_DATA.ai_workflow.skills_catalog.map((s) => `${s.name} (${s.value})`).join("; ")}. Guardrails: ${UNIFIED_DATA.ai_workflow.guardrails.map((g) => `${g.tier}: ${g.rules.join(", ")}`).join(" | ")}
     EXPERIENCE: ${UNIFIED_DATA.experience.map((e) => `${e.company} as ${e.role} (${e.period}): ${e.details}`).join("; ")}
-    PROJECTS: ${UNIFIED_DATA.projects.map((p) => `${p.name} (${p.category}) using ${p.tech} - Problem: ${p.problem} Solution: ${p.solution} Impact: ${p.impact}`).join("; ")}
+    PROJECTS: ${UNIFIED_DATA.projects.map((p) => `${p.name} (${p.category}) using ${p.tech} - Problem: ${p.problem} Solution: ${p.solution} Impact: ${p.impact} (Live: ${p.link}${p.repo ? `, Repo: ${p.repo}` : ""})`).join("; ")}
     CREDENTIALS: ${UNIFIED_DATA.credentials.map((c) => `${c.title} by ${c.issuer} (${c.id})`).join("; ")}
   `;
 };
