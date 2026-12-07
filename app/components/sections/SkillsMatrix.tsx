@@ -1,39 +1,67 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
+import { Database, Layout, Server, Workflow, Wrench } from "lucide-react";
 import { UNIFIED_DATA } from "@/app/lib/data";
 
+type TierTone = "amber" | "sky" | "emerald";
+
+const TIER_STYLES: Record<TierTone, string> = {
+  amber:
+    "text-amber-300 bg-amber-500/12 border-amber-400/35",
+  sky: "text-sky-300 bg-sky-500/12 border-sky-400/30",
+  emerald:
+    "text-emerald-300 bg-emerald-500/10 border-emerald-400/30",
+};
+
 const SkillsMatrix = () => {
-  const skillGroups = [
+  const skillGroups: {
+    category: string;
+    tier: string;
+    tone: TierTone;
+    focus: string;
+    icon: React.ReactNode;
+    skills: string[];
+  }[] = [
+    {
+      category: "Automation & AI",
+      tier: "Core Specialty",
+      tone: "amber",
+      focus: "n8n pipelines, LLM assistants, webhooks & Google Workspace sync",
+      icon: <Workflow size={17} className="text-amber-300" />,
+      skills: UNIFIED_DATA.stack.automation_ai,
+    },
     {
       category: "Frontend Architecture",
-      id: "FE_ARC",
+      tier: "Primary Stack",
+      tone: "sky",
+      focus: "App Router web apps, installable PWAs & desktop interfaces",
+      icon: <Layout size={17} className="text-sky-300" />,
       skills: UNIFIED_DATA.stack.frontend,
-      level: 92,
     },
     {
       category: "Backend & API Design",
-      id: "BE_LOG",
+      tier: "Production",
+      tone: "emerald",
+      focus: "REST services, auth flows, webhooks & automated notifications",
+      icon: <Server size={17} className="text-emerald-300" />,
       skills: UNIFIED_DATA.stack.backend,
-      level: 95,
     },
     {
       category: "Database & BaaS",
-      id: "DB_INF",
+      tier: "Production",
+      tone: "emerald",
+      focus: "Real-time cloud backends, document stores & multi-tenant data",
+      icon: <Database size={17} className="text-emerald-300" />,
       skills: UNIFIED_DATA.stack.database,
-      level: 88,
-    },
-    {
-      category: "Automation & AI",
-      id: "AI_AUT",
-      skills: UNIFIED_DATA.stack.automation_ai,
-      level: 98,
     },
     {
       category: "Tools & Platforms",
-      id: "DEV_OPS",
+      tier: "Daily Driver",
+      tone: "sky",
+      focus: "Version control, auth, custom CMS & client operations platforms",
+      icon: <Wrench size={17} className="text-sky-300" />,
       skills: UNIFIED_DATA.stack.tools,
-      level: 90,
     },
   ];
 
@@ -47,7 +75,7 @@ const SkillsMatrix = () => {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.04 }}
-            className="p-4 rounded-lg bg-sky-500/8 border border-sky-400/25 space-y-1.5"
+            className="p-4 rounded-xl bg-sky-500/8 border border-sky-400/25 space-y-1.5"
           >
             <p className="font-display text-sm font-bold text-sky-300 tracking-tight">
               {cap.title}
@@ -63,40 +91,37 @@ const SkillsMatrix = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {skillGroups.map((group, idx) => (
           <motion.div
-            key={group.id}
+            key={group.category}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.05 }}
-            className={`p-5 rounded-lg border border-slate-700/60 bg-slate-800/55 hover:border-sky-400/45 hover:bg-slate-800/75 transition-all group space-y-3.5 ${
+            className={`p-5 rounded-xl border border-slate-700/60 bg-slate-800/55 hover:border-sky-400/45 hover:bg-slate-800/75 transition-all group space-y-3.5 ${
               idx === skillGroups.length - 1 ? "md:col-span-2" : ""
             }`}
           >
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="font-mono text-[11px] font-semibold text-sky-400/85 bg-sky-500/10 border border-sky-400/25 px-2 py-0.5 rounded shrink-0">
-                  {group.id}
-                </span>
-                <h3 className="font-display text-base font-bold text-slate-50 group-hover:text-sky-300 transition-colors truncate">
-                  {group.category}
-                </h3>
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-lg bg-slate-900/85 border border-slate-700/75 flex items-center justify-center shrink-0 mt-0.5">
+                  {group.icon}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="font-display text-base font-bold text-slate-50 group-hover:text-sky-300 transition-colors leading-snug">
+                    {group.category}
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5 leading-snug">
+                    {group.focus}
+                  </p>
+                </div>
               </div>
 
-              <div className="flex items-center gap-2.5 shrink-0">
-                <div className="h-1.5 w-24 sm:w-28 bg-slate-900/90 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${group.level}%` }}
-                    transition={{ duration: 0.9, ease: "circOut" }}
-                    className="h-full bg-linear-to-r from-sky-500 to-cyan-300 rounded-full"
-                  />
-                </div>
-                <span className="font-mono text-xs font-semibold text-sky-300 w-9 text-right">
-                  {group.level}%
-                </span>
-              </div>
+              <span
+                className={`shrink-0 font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md border ${TIER_STYLES[group.tone]}`}
+              >
+                {group.tier}
+              </span>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 pt-0.5">
               {group.skills.map((skill) => (
                 <span
                   key={skill}

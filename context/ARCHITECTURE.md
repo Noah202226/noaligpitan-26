@@ -67,7 +67,8 @@ noaligpitan-dev26/
 │       ├── github-repo-hygiene/SKILL.md    # Workflow: guarded GitHub visibility hygiene (dry-run, protected locks, gitignored .local/)
 │       └── git-commit-push/SKILL.md        # Workflow: scan diff, clickable commit msg picker, approve & push
 ├── app/
-│   ├── layout.tsx                          # Root layout, Geist fonts, SEO metadata
+│   ├── layout.tsx                          # Root layout, Plus Jakarta Sans / Inter / JetBrains Mono, OpenGraph/Twitter SEO metadata
+│   ├── opengraph-image.tsx                 # Dynamic 1200x630 Executive Slate OpenGraph & Twitter preview image
 │   ├── globals.css                         # Tailwind v4 entry + .custom-scrollbar & .no-scrollbar
 │   ├── page.tsx                            # Widescreen 2-column HUD layout + 6-tab panel
 │   ├── api/
@@ -76,16 +77,13 @@ noaligpitan-dev26/
 │   │       └── route.ts                    # Streaming AI route + preflight fallback + rate limit
 │   ├── components/
 │   │   ├── AGENTS.md                       # Scoped UI, Tailwind v4 & React 19 rules
-│   │   ├── Scene.tsx                       # Full-screen 3D Three.js NeuralGrid background
+│   │   ├── Scene.tsx                       # Full-screen 3D Three.js NeuralGrid background (native WebGLRenderer + THREE.Timer)
 │   │   ├── Chat.tsx                        # Floating ARKI_AI popup modal + markdown + error alerts
-│   │   ├── streaming-text.ts               # [Unused scratch file — scheduled for cleanup]
 │   │   └── sections/
 │   │       ├── SolutionsPanel.tsx          # Filterable Business/Personal services, blueprints & CTA
 │   │       ├── AiWorkflowPanel.tsx         # Context Engineering showcase, guardrails & copyable starter kit
 │   │       ├── CredentialsPanel.tsx        # Filterable Credentials cards with subject & issuer brand icons
-│   │       ├── SkillsMatrix.tsx            # Core operational capabilities + 5 tech stack modules
-│   │       ├── Navbar.tsx                  # [Unused prototype — scheduled for cleanup]
-│   │       └── FeatureWork.tsx             # [Unused prototype — scheduled for cleanup]
+│   │       └── SkillsMatrix.tsx            # Core operational capabilities + 5 tech stack modules
 │   └── lib/
 │       └── data.js                         # Single source of truth (UNIFIED_DATA + getAiKnowledgeBase)
 └── public/                                 # Profile portraits, favicons, site.webmanifest

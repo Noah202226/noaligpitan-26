@@ -25,6 +25,15 @@
 
 ## 2. Change Log
 
+- **2026-12-07:**
+  - Switched `Plus Jakarta Sans`, `Inter`, and `JetBrains Mono` from `next/font/google` to self-hosted `@fontsource-variable/*` packages in `app/layout.tsx` & `app/globals.css` so `next build` succeeds 100% offline with zero Google Fonts network/TLS failures.
+  - Migrated `app/components/Scene.tsx` from `@react-three/fiber` / `@react-three/drei` to pure `three@0.183.2` + canonical `THREE.Timer` (ADR-007) with Page Visibility pause, frame-rate-independent damping, and full WebGL disposal; uninstalled `@react-three/fiber` & `@react-three/drei` to eliminate the `THREE.Clock` deprecation warning and shrink client bundle size; fixed mobile `Chat.tsx` launcher overlap and single-row quick actions.
+  - Cleaned up repository: deleted unused prototype files (`app/components/sections/Navbar.tsx`, `app/components/sections/FeatureWork.tsx`, `app/components/streaming-text.ts`) and uninstalled unused dependencies (`@ai-sdk/anthropic`, `@google/generative-ai`), completing all P3 roadmap items.
+  - Added `metadataBase`, `openGraph`, and `twitter` preview metadata in `app/layout.tsx` + dynamic `1200x630` Executive Slate `app/opengraph-image.tsx`, upgraded profile portrait to `next/image` (`<Image fill priority />`) in `app/page.tsx` (eliminating the final ESLint warning), and rewrote `README.md`.
+  - Replaced arbitrary skill percentage bars (`92%`/`95%`/`98%`) in `app/components/sections/SkillsMatrix.tsx` with senior-friendly proficiency tiers (`Core Specialty`, `Primary Stack`, `Production`, `Daily Driver`), framed module icons, and concise focus descriptions.
+- **2026-12-06:**
+  - Added **ArcTech Solutions** (`Freelance Full-Stack Developer & Automation Architect`, `2023 — PRESENT`) and structured technical `highlights` across all Experience entries (including internal DPWH IT monitoring & document automation utilities) in `app/lib/data.js` & `app/page.tsx`, completing all P1 roadmap items.
+  - Added direct Email (`mailto:noaligpitan26@gmail.com`), 1-click Copy Email button, and Resume/CV link (`UNIFIED_DATA.identity.email` & `identity.resume`) to the profile rail (`app/page.tsx`), `SolutionsPanel.tsx` CTA, and `getAiKnowledgeBase()` (`app/lib/data.js`), completing P1 Contact & Resume roadmap item.
 - **2026-12-05:**
   - Updated Projects tab heading to **Top Projects** (`app/page.tsx`), replaced the older `Dental Clinic` demo with **ArcRails** (`https://arcrails.vercel.app`, `https://github.com/Noah202226/arcrails` — AI Harness & Rules Vault built with Next.js 16 + Convex + shadcn/ui), and featured **Cliniqly Dental** (`https://cliniqly-dental.vercel.app/`, private SaaS) at the top of `UNIFIED_DATA.projects` (`app/lib/data.js`, auto-synced with `ARKI_AI`).
   - Added GitHub profile (`https://github.com/Noah202226`) to `SOCIAL_LINKS` (featured full-width row on Mission, 5-icon strip in compact mode), added `View GitHub` CTA and per-project `Code` + `Live Demo` action buttons in `app/page.tsx`, and wired `identity.github` + `projects[].repo` into `app/lib/data.js` (`getAiKnowledgeBase()`), completing P1 GitHub roadmap item.

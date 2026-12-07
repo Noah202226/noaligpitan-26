@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiFacebook, SiGithub, SiYoutube, SiX } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
@@ -7,10 +8,14 @@ import {
   ArrowUpRight,
   Award,
   Briefcase,
+  Check,
   Compass,
+  Copy,
   Cpu,
+  FileText,
   FolderGit2,
   Layers,
+  Mail,
   PanelLeftClose,
   PanelLeftOpen,
   Workflow,
@@ -103,7 +108,18 @@ export default function Home() {
   const [tabDirection, setTabDirection] = useState(1);
   const [sidebarOverride, setSidebarOverride] = useState<boolean | null>(null);
   const [statusIndex, setStatusIndex] = useState(0);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const chatRef = useRef<ChatHandle>(null);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(UNIFIED_DATA.identity.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Fallback if clipboard API is unavailable
+    }
+  };
 
   // Auto-compact the left identity rail on detail tabs so the active tab gets maximum widescreen space
   const isCompactSidebar =
@@ -198,10 +214,13 @@ export default function Home() {
 
               <div className="absolute inset-0 z-0 overflow-hidden">
                 <div className="absolute -inset-12 bg-sky-500/15 rounded-full blur-3xl group-hover:bg-sky-400/25 transition-all duration-700" />
-                <img
+                <Image
                   src="/noa-full-body.jpg"
                   alt={UNIFIED_DATA.identity.name}
-                  className="relative w-full h-full object-cover object-top grayscale-30 group-hover:grayscale-0 transition-all duration-700 scale-103 group-hover:scale-100"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 372px"
+                  className="object-cover object-top grayscale-30 group-hover:grayscale-0 transition-all duration-700 scale-103 group-hover:scale-100"
                 />
               </div>
 
@@ -334,6 +353,48 @@ export default function Home() {
                     <div className="h-1.5 w-1.5 rounded-full bg-emerald-400/90 shrink-0" />
                   </motion.div>
                 ))}
+              </div>
+
+              {/* DIRECT RESUME & EMAIL ACTIONS */}
+              <div className="flex items-center gap-1.5">
+                <a
+                  href={UNIFIED_DATA.identity.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Open Resume / CV"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500/18 border border-amber-400/50 hover:bg-amber-500/28 text-amber-200 hover:text-amber-100 text-xs font-semibold transition-all whitespace-nowrap"
+                >
+                  <FileText size={14} className="shrink-0" />
+                  <span>{isCompactSidebar ? "CV" : "Resume"}</span>
+                  <ArrowUpRight size={13} className="shrink-0" />
+                </a>
+                <a
+                  href={`mailto:${UNIFIED_DATA.identity.email}`}
+                  title={`Email ${UNIFIED_DATA.identity.email}`}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/12 border border-sky-400/40 hover:bg-sky-500/22 text-sky-200 hover:text-white text-xs font-semibold transition-all whitespace-nowrap"
+                >
+                  <Mail size={14} className="shrink-0" />
+                  <span>Email</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  title={
+                    copiedEmail
+                      ? "Email copied!"
+                      : `Copy ${UNIFIED_DATA.identity.email}`
+                  }
+                  aria-label={
+                    copiedEmail ? "Email copied" : "Copy email address"
+                  }
+                  className={`shrink-0 inline-flex items-center justify-center w-9 h-[34px] rounded-lg border transition-all cursor-pointer ${
+                    copiedEmail
+                      ? "bg-emerald-500/15 border-emerald-400/50 text-emerald-300"
+                      : "bg-slate-900/85 border-slate-700/70 hover:border-sky-400/55 text-slate-300 hover:text-sky-200"
+                  }`}
+                >
+                  {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
+                </button>
               </div>
 
               {/* SOCIAL ACCOUNTS: horizontal swipe on mobile, compact 5-icon strip when shrunk on desktop, featured GitHub + 2x2 grid on Mission */}
@@ -722,18 +783,18 @@ export default function Home() {
                     <div className="space-y-5">
                       <div>
                         <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-50 tracking-tight">
-                          Experience Ledger
+                          Experience
                         </h2>
                         <p className="text-sm text-slate-400 mt-1">
-                          Hands-on IT infrastructure, operations, e-commerce,
-                          and technical support history.
+                          Full-stack client delivery, IT infrastructure &amp;
+                          internal automation, and operational support.
                         </p>
                       </div>
                       <div className="space-y-4">
                         {UNIFIED_DATA.experience.map((exp, i) => (
                           <div
                             key={i}
-                            className="p-5 rounded-xl bg-slate-800/50 border border-slate-700/60 hover:border-sky-400/45 transition-all space-y-1.5 group"
+                            className="p-5 rounded-xl bg-slate-800/50 border border-slate-700/60 hover:border-sky-400/45 transition-all space-y-2 group"
                           >
                             <div className="flex flex-wrap justify-between items-baseline gap-2">
                               <h4 className="font-display text-base sm:text-lg font-bold text-slate-50 group-hover:text-sky-300 transition-colors">
@@ -746,9 +807,24 @@ export default function Home() {
                             <p className="text-sm font-semibold text-amber-300">
                               {exp.role}
                             </p>
-                            <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed pt-0.5">
+                            <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
                               {exp.details}
                             </p>
+                            {exp.highlights && exp.highlights.length > 0 && (
+                              <ul className="space-y-1.5 pt-2 border-t border-slate-700/50 text-xs sm:text-[13.5px] text-slate-300 leading-relaxed">
+                                {exp.highlights.map((item, idx) => (
+                                  <li
+                                    key={idx}
+                                    className="flex items-start gap-2"
+                                  >
+                                    <span className="text-sky-400 mt-0.5 select-none">
+                                      •
+                                    </span>
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
                         ))}
                       </div>

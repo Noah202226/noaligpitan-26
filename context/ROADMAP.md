@@ -9,12 +9,12 @@
 - [x] **Add GitHub Profile & Project Source Code Links**
   - Added GitHub (`https://github.com/Noah202226`) to `SOCIAL_LINKS` & Projects header in `app/page.tsx` and `UNIFIED_DATA.identity.github`.
   - Added `repo` links to `UNIFIED_DATA.projects` in `app/lib/data.js` (synced with `getAiKnowledgeBase()`) and rendered sibling `Code` + `Live Demo` buttons on project cards.
-- [ ] **Add 1-Click Resume (PDF) Download + Direct Email Contact**
-  - Place PDF resume in `public/` (e.g., `public/Noa-Ligpitan-Resume.pdf`) and add a `Download CV` button in the Identity column (`app/page.tsx`) and `SolutionsPanel.tsx`.
-  - Add a direct `mailto:` email link + 1-click Copy Email button (and optionally a lightweight Contact / Hire Me form via Resend or Formspree).
-- [ ] **Close the "Experience vs. Title" Gap**
-  - Add **ArcTech Solutions / Freelance Full-Stack Developer & Automation Architect** directly into `UNIFIED_DATA.experience` in `app/lib/data.js` with dates and delivered systems.
-  - Highlight technical, scripting, reporting, and automation contributions inside DPWH Region 4A, 7-Eleven Philippines, and Charmings Shopify Store entries.
+- [x] **Add 1-Click Resume (PDF) Download + Direct Email Contact**
+  - Added `identity.email` (`noaligpitan26@gmail.com`) and `identity.resume` (Google Drive link) in `app/lib/data.js` (synced with `ARKI_AI`).
+  - Added `Resume / CV ↗`, direct `mailto:` `Email`, and 1-click `Copy Email` actions in the Identity rail (`app/page.tsx`) and `SolutionsPanel.tsx` consultation CTA.
+- [x] **Close the "Experience vs. Title" Gap**
+  - Added **ArcTech Solutions (`Freelance Full-Stack Developer & Automation Architect`, `2023 — PRESENT`)** to `UNIFIED_DATA.experience` in `app/lib/data.js` (synced with `ARKI_AI`).
+  - Upgraded DPWH Region 4A (highlighting internal IT monitoring & document automation utilities), 7-Eleven Philippines, Charmings Shopify Store, and Caffeinas Brew with structured impact highlights in `app/page.tsx`.
 
 ---
 
@@ -26,8 +26,8 @@
   - Add screenshot thumbnails (in `public/projects/`) to project cards in `app/page.tsx`.
   - Feature at least 1 **Python / FastAPI / n8n / AI** project — plus consider adding **`ARKI_AI` (this portfolio's multi-provider LLM chat engine)** as a technical case study.
   - Include demo login credentials or read-only preview notes for any live demo behind authentication.
-- [ ] **Replace Arbitrary Skill Percentages (`92%`, `95%`, `98%`)**
-  - Update `app/components/sections/SkillsMatrix.tsx` to use senior-friendly proficiency badges (e.g., `Primary Stack`, `Production`, `Daily Driver`) instead of self-rated percentages.
+- [x] **Replace Arbitrary Skill Percentages (`92%`, `95%`, `98%`)**
+  - Updated `app/components/sections/SkillsMatrix.tsx` to replace self-rated percentage bars with senior-friendly proficiency tiers (`Core Specialty`, `Primary Stack`, `Production`, `Daily Driver`), framed category icons, and practical focus notes.
 - [ ] **Add Client or Supervisor Testimonials**
   - Add a compact testimonials block in `UNIFIED_DATA` (`app/lib/data.js`) featuring 1–2 short quotes from Dental Clinic, RAKAPE, LuckyZDelicacies owners, or a DPWH supervisor.
 
@@ -35,14 +35,14 @@
 
 ## P3 — Technical & Repository Polish
 
-- [ ] **Remove Unused Prototype Files & Unused Packages**
-  - Delete unused files: `app/components/sections/Navbar.tsx`, `app/components/sections/FeatureWork.tsx`, `app/components/streaming-text.ts`.
-  - Remove unused dependencies from `package.json`: `@ai-sdk/anthropic`, `@google/generative-ai`.
-- [ ] **Add OpenGraph & Twitter Preview Metadata**
-  - Add `openGraph`, `twitter`, and a branded preview image (`public/og-image.png`) in `app/layout.tsx` so shared links on LinkedIn, Messenger, and resumes render cleanly.
-- [ ] **Optimize Portrait Image & Replace Default README**
-  - Replace `<img>` with `next/image` (`<Image />`) in `app/page.tsx` to improve LCP and eliminate the remaining ESLint warning.
-  - Rewrite `README.md` with project overview, 3D + multi-provider AI architecture summary, setup steps, and live URL.
+- [x] **Remove Unused Prototype Files & Unused Packages**
+  - Deleted unused files: `app/components/sections/Navbar.tsx`, `app/components/sections/FeatureWork.tsx`, `app/components/streaming-text.ts`.
+  - Uninstalled unused dependencies from `package.json`: `@ai-sdk/anthropic`, `@google/generative-ai`.
+- [x] **Add OpenGraph & Twitter Preview Metadata**
+  - Added `metadataBase`, `openGraph`, and `twitter` metadata in `app/layout.tsx` plus a dynamic `1200x630` Executive Slate social card in `app/opengraph-image.tsx`.
+- [x] **Optimize Portrait Image & Replace Default README**
+  - Replaced `<img>` with `next/image` (`<Image fill priority sizes="..." />`) in `app/page.tsx` for better LCP and 0 ESLint warnings.
+  - Rewrote `README.md` with live link, architecture highlights, tech stack, setup steps, and `context/` hub links.
 
 ---
 

@@ -6,6 +6,9 @@ export const UNIFIED_DATA = {
     role: "Full-Stack Developer & Business Automation Architect",
     experience_years: "4+",
     location: "GMT+8 (PHL)",
+    email: "noaligpitan26@gmail.com",
+    resume:
+      "https://drive.google.com/drive/folders/1vMJx3SE93lg_KbK7sAJe4ejn7xLLMVsz",
     github: "https://github.com/Noah202226",
     philosophy:
       "Solving Complex Chaos. Architecting solutions that eliminate business friction and increase revenue through smart automation.",
@@ -194,32 +197,57 @@ export const UNIFIED_DATA = {
   ],
   experience: [
     {
-      company: "DPWH REGION 4A",
+      company: "ArcTech Solutions",
+      role: "Freelance Full-Stack Developer & Automation Architect",
+      period: "2023 — PRESENT",
+      details:
+        "Architect and deliver custom operational web apps, multi-branch SaaS platforms, and AI/workflow automations for clinics, F&B businesses, and solo operators.",
+      highlights: [
+        "Built and shipped Cliniqly Dental (multi-branch dental SaaS & booking), ArcRails (AI harness & rules vault), RAKAPE (storefront + custom CMS), and LuckyZDelicacies (automated order & email alert system).",
+        "Replaced manual spreadsheet tracking and chat-based order workflows using Next.js, TypeScript, Appwrite, Convex, n8n, and webhook integrations.",
+        "Delivered installable PWAs and custom internal tools designed around real daily business workflows.",
+      ],
+    },
+    {
+      company: "DPWH Region 4A",
       role: "IT Officer",
       period: "May 2025 — PRESENT",
       details:
-        "Preventive maintenance, network, and administrative IT tasks. Ensuring 100% operational uptime for regional infrastructure.",
+        "Manage preventive maintenance, network reliability, and administrative IT operations while building internal web and scripting utilities to speed up regional workflows.",
+      highlights: [
+        "Built internal IT monitoring dashboards and document automation scripts (PDF merging, scanned-file sorting, and file search utilities) to reduce repetitive manual clerical work.",
+        "Maintain regional workstation readiness, network stability, and day-to-day technical support across office operations.",
+      ],
     },
     {
-      company: "7 ELEVEN PHILIPPINES",
+      company: "7-Eleven Philippines",
       role: "Sales Area Maintenance",
       period: "2023 — 2024",
       details:
-        "Daily back-office sales reporting, providing management with data-driven insights for inventory and revenue tracking.",
+        "Handled daily back-office sales reconciliation, inventory monitoring, and structured operational reporting to support management decisions.",
+      highlights: [
+        "Compiled structured daily sales and inventory reports, catching discrepancies early and keeping back-office records accurate.",
+      ],
     },
     {
-      company: "CHARMINGS SHOPIFY STORE",
+      company: "Charmings Shopify Store",
       role: "Virtual Assistant / Shopify Admin",
       period: "2023 — 2024",
       details:
-        "Managed end-to-end product lifecycles and optimized customer shopping experiences.",
+        "Managed end-to-end e-commerce catalog operations, storefront workflows, and order coordination in Shopify Admin.",
+      highlights: [
+        "Maintained product listings, inventory updates, and customer-facing storefront structure to keep daily e-commerce fulfillment smooth.",
+      ],
     },
     {
-      company: "CAFFEINAS BREW",
+      company: "Caffeinas Brew",
       role: "Technical Support Specialist",
       period: "2023 — 2024",
       details:
-        "Comprehensive technical support for internal business systems, resolving software and hardware conflicts.",
+        "Provided front-line technical support for internal store systems, diagnosing hardware, connectivity, and software conflicts.",
+      highlights: [
+        "Resolved software and hardware incidents quickly to minimize operational downtime during live store hours.",
+      ],
     },
   ],
   projects: [
@@ -621,6 +649,8 @@ export const getAiKnowledgeBase = () => {
   return `
     NAME: ${UNIFIED_DATA.identity.name}
     ROLE: ${UNIFIED_DATA.identity.role}
+    EMAIL: ${UNIFIED_DATA.identity.email}
+    RESUME: ${UNIFIED_DATA.identity.resume}
     GITHUB: ${UNIFIED_DATA.identity.github}
     SUMMARY: ${UNIFIED_DATA.identity.summary}
     PHILOSOPHY: ${UNIFIED_DATA.identity.philosophy}
@@ -629,7 +659,7 @@ export const getAiKnowledgeBase = () => {
     AUTOMATION BLUEPRINTS: ${UNIFIED_DATA.automation_blueprints.map((b) => `${b.title} (${b.audience}) - Before: ${b.before} After: ${b.after} [${b.stack}]`).join(" | ")}
     DELIVERY PROCESS: ${UNIFIED_DATA.process_steps.map((p) => `${p.step} ${p.title}: ${p.detail}`).join(" -> ")}
     AI WORKFLOW & CONTEXT ENGINEERING: ${UNIFIED_DATA.ai_workflow.headline} - ${UNIFIED_DATA.ai_workflow.tagline} Layers: ${UNIFIED_DATA.ai_workflow.layers.map((l) => `${l.index} ${l.title} (${l.path}): ${l.summary}`).join(" | ")}. Skills: ${UNIFIED_DATA.ai_workflow.skills_catalog.map((s) => `${s.name} (${s.value})`).join("; ")}. Guardrails: ${UNIFIED_DATA.ai_workflow.guardrails.map((g) => `${g.tier}: ${g.rules.join(", ")}`).join(" | ")}
-    EXPERIENCE: ${UNIFIED_DATA.experience.map((e) => `${e.company} as ${e.role} (${e.period}): ${e.details}`).join("; ")}
+    EXPERIENCE: ${UNIFIED_DATA.experience.map((e) => `${e.company} as ${e.role} (${e.period}): ${e.details}${e.highlights ? ` Highlights: ${e.highlights.join(" ")}` : ""}`).join("; ")}
     PROJECTS: ${UNIFIED_DATA.projects.map((p) => `${p.name} (${p.category}) using ${p.tech} - Problem: ${p.problem} Solution: ${p.solution} Impact: ${p.impact} (Live: ${p.link}${p.repo ? `, Repo: ${p.repo}` : ""})`).join("; ")}
     CREDENTIALS: ${UNIFIED_DATA.credentials.map((c) => `${c.title} by ${c.issuer} (${c.id})`).join("; ")}
   `;

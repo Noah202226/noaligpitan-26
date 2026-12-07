@@ -3,8 +3,13 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
+  Check,
   CheckCircle2,
+  Copy,
   Cpu,
+  FileText,
+  Mail,
   MessageSquareCode,
   Sparkles,
   Workflow,
@@ -25,6 +30,17 @@ const FILTERS: { id: AudienceFilter; label: string }[] = [
 
 export default function SolutionsPanel({ onAskAi }: SolutionsPanelProps) {
   const [filter, setFilter] = useState<AudienceFilter>("all");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(UNIFIED_DATA.identity.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Fallback if clipboard API is unavailable
+    }
+  };
 
   const filteredServices = UNIFIED_DATA.services.filter((s) =>
     filter === "all" ? true : s.audience === filter,
@@ -244,7 +260,7 @@ export default function SolutionsPanel({ onAskAi }: SolutionsPanelProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() =>
@@ -258,12 +274,38 @@ export default function SolutionsPanel({ onAskAi }: SolutionsPanelProps) {
             Scope with ARKI_AI
           </button>
           <a
-            href="https://web.facebook.com/ArcTechSolutions25"
+            href={`mailto:${UNIFIED_DATA.identity.email}`}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-500/15 border border-sky-400/45 text-sky-200 hover:bg-sky-500/25 hover:text-white text-xs font-semibold transition-all"
+          >
+            <Mail size={14} />
+            Email Me
+          </a>
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            title={
+              copiedEmail
+                ? "Email copied!"
+                : `Copy ${UNIFIED_DATA.identity.email}`
+            }
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
+              copiedEmail
+                ? "bg-emerald-500/15 border-emerald-400/50 text-emerald-300"
+                : "bg-slate-900/80 border-slate-700/70 text-slate-300 hover:border-sky-400/60 hover:text-white"
+            }`}
+          >
+            {copiedEmail ? <Check size={13} /> : <Copy size={13} />}
+            {copiedEmail ? "Copied" : "Copy Email"}
+          </button>
+          <a
+            href={UNIFIED_DATA.identity.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-600/70 text-slate-100 hover:border-sky-400/60 hover:text-sky-200 text-xs font-semibold transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-600/70 text-slate-100 hover:border-sky-400/60 hover:text-sky-200 text-xs font-semibold transition-all"
           >
-            ArcTech FB →
+            <FileText size={13} />
+            Resume
+            <ArrowUpRight size={13} />
           </a>
           <a
             href="https://www.linkedin.com/in/noaligpitan26/"

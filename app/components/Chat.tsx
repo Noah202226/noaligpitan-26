@@ -664,12 +664,12 @@ export default function Chat({ ref }: ChatProps) {
             <div className="p-3.5 bg-slate-900/90 border-t border-slate-800 shrink-0">
               {/* QUICK ACTIONS */}
               {!isBusy && messages.length < 5 && (
-                <div className="flex flex-wrap gap-1.5 mb-2.5">
+                <div className="flex flex-nowrap sm:flex-wrap gap-1.5 mb-2.5 overflow-x-auto no-scrollbar">
                   {quickActions.map((action, i) => (
                     <button
                       key={i}
                       onClick={() => handleSubmit(action.text)}
-                      className="flex items-center gap-1.5 px-2.5 py-1 bg-slate-800/80 border border-slate-700/75 rounded-lg text-xs font-medium text-slate-300 hover:border-sky-400/50 hover:text-sky-200 transition-all cursor-pointer"
+                      className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-2.5 py-1 bg-slate-800/80 border border-slate-700/75 rounded-lg text-xs font-medium text-slate-300 hover:border-sky-400/50 hover:text-sky-200 transition-all cursor-pointer"
                     >
                       {action.icon}
                       {action.label}
@@ -722,7 +722,9 @@ export default function Chat({ ref }: ChatProps) {
         whileTap={{ scale: 0.97 }}
         aria-label={isOpen ? "Close ARKI_AI chat" : "Open ARKI_AI chat"}
         aria-expanded={isOpen}
-        className="fixed bottom-5 right-6 z-50 flex items-center gap-2.5 px-5 py-3 rounded-full bg-slate-900/95 border border-amber-400/55 text-slate-50 shadow-[0_12px_32px_rgba(0,0,0,0.7),0_0_24px_rgba(245,158,11,0.22)] hover:border-amber-300 hover:bg-slate-800 backdrop-blur-xl transition-all cursor-pointer"
+        className={`fixed bottom-5 right-4 sm:right-6 z-50 ${
+          isOpen ? "hidden sm:flex" : "flex"
+        } items-center gap-2.5 px-5 py-3 rounded-full bg-slate-900/95 border border-amber-400/55 text-slate-50 shadow-[0_12px_32px_rgba(0,0,0,0.7),0_0_24px_rgba(245,158,11,0.22)] hover:border-amber-300 hover:bg-slate-800 backdrop-blur-xl transition-all cursor-pointer`}
       >
         <div className="relative flex items-center justify-center">
           {isOpen ? (
