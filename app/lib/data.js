@@ -305,6 +305,47 @@ export const UNIFIED_DATA = {
   ],
   credentials: [
     {
+      title: "Microsoft Certified: Azure AI Fundamentals",
+      issuer: "Microsoft",
+      id: "Dec 2026",
+      category: "Cloud & AI",
+      filterGroup: "ai-data",
+      iconKey: "azure-ai",
+      issuerKey: "microsoft",
+      isBadge: true,
+      featured: true,
+      summary:
+        "Demonstrated foundational knowledge of machine learning, generative AI, computer vision, and NLP services on Microsoft Azure.",
+      badgeLink:
+        "https://www.credly.com/badges/dc06d0f2-4cb1-45f3-a240-847a8e40d9af/public_url",
+    },
+    {
+      title: "Prompt Like an Engineer",
+      issuer: "Cisco Networking Academy",
+      id: "Sep 2026",
+      category: "AI & Prompting",
+      filterGroup: "ai-data",
+      iconKey: "prompt",
+      issuerKey: "cisco",
+      isBadge: true,
+      summary:
+        "Applied an engineering mindset to structured prompt design, iterative testing, and reliable LLM output workflows.",
+      badgeLink:
+        "https://www.credly.com/badges/47c91e43-915d-46dd-97c4-84bb86341dfd/public_url",
+    },
+    {
+      title: "Software Engineering Principles by Pearson",
+      issuer: "LinkedIn Learning · Pearson",
+      id: "Aug 2026",
+      category: "Software Engineering",
+      filterGroup: "programming",
+      iconKey: "swe",
+      issuerKey: "linkedin",
+      summary:
+        "Core software engineering lifecycle discipline, modular design, architecture patterns, and maintainable system development.",
+      link: "https://www.linkedin.com/learning/certificates/9b18e0984e047e90f0b5fa531bbce21b2f1995fd6afbc611f634f05d8dc5710e",
+    },
+    {
       title: "Coding With AI - Planning To Production",
       issuer: "Udemy (Brad Traversy)",
       id: "Jun 2026",
@@ -314,44 +355,52 @@ export const UNIFIED_DATA = {
       issuerKey: "udemy",
       summary:
         "16.5-hour end-to-end workflow covering AI-assisted system planning, architecture, and production deployment.",
-      featured: true,
       link: "https://drive.google.com/file/d/16DbE5dP3bcGtLumknBJI8aCO4WYeq_ap/view?usp=sharing",
     },
     {
-      title: "Intro to Data Science Certificate",
+      title: "Intro to Data Science",
       issuer: "Cisco Networking Academy",
       id: "26 Feb 2026",
       category: "Data Science",
       filterGroup: "ai-data",
       iconKey: "data",
       issuerKey: "cisco",
+      isBadge: true,
       summary:
         "Foundations in data collection, exploratory analysis, AI/ML concepts, and data-driven business decisions.",
       link: "https://drive.google.com/open?id=1EjWsvR74U1FiWJbgNIJockHvj3lySU-V&usp=drive_copy",
+      badgeLink:
+        "https://www.credly.com/badges/6214d615-8808-46ad-8536-bab4c62f79f2/public_url",
     },
     {
-      title: "Python Essentials Certificate",
+      title: "Python Essentials 1",
       issuer: "Cisco Networking Academy",
       id: "Aug 2025",
       category: "Programming",
       filterGroup: "programming",
       iconKey: "python",
       issuerKey: "cisco",
+      isBadge: true,
       summary:
         "Core Python syntax, data structures, scripting, and automation fundamentals for backend & AI tooling.",
       link: "https://drive.google.com/open?id=1T6wCE6yQhto4xRTtjhObYU_msnGd26B0&usp=drive_copy",
+      badgeLink:
+        "https://www.credly.com/badges/d523e759-670e-45aa-a6b7-75209afe5241/public_url",
     },
     {
-      title: "JavaScript Essentials Certificate",
+      title: "JavaScript Essentials 1",
       issuer: "Cisco Networking Academy",
       id: "Aug 2025",
       category: "Programming",
       filterGroup: "programming",
       iconKey: "javascript",
       issuerKey: "cisco",
+      isBadge: true,
       summary:
         "Modern JavaScript programming, asynchronous workflows, and interactive web application engineering.",
       link: "https://drive.google.com/open?id=1QYzyDRc0Rp1U2mOrrafCXJ23XvywiZof&usp=drive_copy",
+      badgeLink:
+        "https://www.credly.com/badges/50788011-f9bd-481d-8432-0e5873828678/public_url",
     },
     {
       title: "Basic WordPress & VirtualWorkPH Certificates",
@@ -382,6 +431,20 @@ export const UNIFIED_DATA = {
     headline: "Context Engineering, Not Vibe Coding",
     tagline:
       "I treat AI coding agents like junior engineers that need architecture maps, decision records, scoped rules, repeatable runbooks, and deterministic build gates.",
+    vault: {
+      name: "ArcRails",
+      badge: "Live Workflow Vault",
+      headline: "Explore My Updated AI Workflows, Rules & Skills on ArcRails",
+      description:
+        "I built ArcRails to host and maintain my latest AI harnessing workflow — browse, copy, and export updated system prompts, agent skills (SKILL.md), project rules (AGENTS.md, CLAUDE.md, .cursorrules), and MCP setups.",
+      url: "https://arcrails.vercel.app/",
+      repo: "https://github.com/Noah202226/arcrails",
+      highlights: [
+        "Updated Skills & Prompts",
+        "AGENTS.md & Rules Templates",
+        "1-Click Copy & Export",
+      ],
+    },
     comparison: [
       {
         aspect: "Architecture & Memory",
@@ -498,6 +561,12 @@ export const UNIFIED_DATA = {
         trigger: "Updating projects, skills, or experience",
         value:
           "Updates UNIFIED_DATA in app/lib/data.js while keeping UI tabs and ARKI_AI's system knowledge base synchronized.",
+      },
+      {
+        name: "github-repo-hygiene",
+        trigger: "Auditing or updating GitHub repo visibility",
+        value:
+          "Enforces non-destructive one-way public-to-private hygiene with protected-repo locks, dry-run previews, rollback logs, and gitignored client manifests.",
       },
     ],
     guardrails: [
@@ -658,9 +727,9 @@ export const getAiKnowledgeBase = () => {
     SERVICES (BUSINESS & PERSONAL): ${UNIFIED_DATA.services.map((s) => `${s.title} (${s.badge}): ${s.tagline} Deliverables: ${s.deliverables.join(", ")}. Outcome: ${s.outcome}`).join(" | ")}
     AUTOMATION BLUEPRINTS: ${UNIFIED_DATA.automation_blueprints.map((b) => `${b.title} (${b.audience}) - Before: ${b.before} After: ${b.after} [${b.stack}]`).join(" | ")}
     DELIVERY PROCESS: ${UNIFIED_DATA.process_steps.map((p) => `${p.step} ${p.title}: ${p.detail}`).join(" -> ")}
-    AI WORKFLOW & CONTEXT ENGINEERING: ${UNIFIED_DATA.ai_workflow.headline} - ${UNIFIED_DATA.ai_workflow.tagline} Layers: ${UNIFIED_DATA.ai_workflow.layers.map((l) => `${l.index} ${l.title} (${l.path}): ${l.summary}`).join(" | ")}. Skills: ${UNIFIED_DATA.ai_workflow.skills_catalog.map((s) => `${s.name} (${s.value})`).join("; ")}. Guardrails: ${UNIFIED_DATA.ai_workflow.guardrails.map((g) => `${g.tier}: ${g.rules.join(", ")}`).join(" | ")}
+    AI WORKFLOW & CONTEXT ENGINEERING: ${UNIFIED_DATA.ai_workflow.headline} - ${UNIFIED_DATA.ai_workflow.tagline} Live Workflow Vault: ${UNIFIED_DATA.ai_workflow.vault.name} (${UNIFIED_DATA.ai_workflow.vault.url}, Repo: ${UNIFIED_DATA.ai_workflow.vault.repo}) — ${UNIFIED_DATA.ai_workflow.vault.description} Layers: ${UNIFIED_DATA.ai_workflow.layers.map((l) => `${l.index} ${l.title} (${l.path}): ${l.summary}`).join(" | ")}. Skills: ${UNIFIED_DATA.ai_workflow.skills_catalog.map((s) => `${s.name} (${s.value})`).join("; ")}. Guardrails: ${UNIFIED_DATA.ai_workflow.guardrails.map((g) => `${g.tier}: ${g.rules.join(", ")}`).join(" | ")}
     EXPERIENCE: ${UNIFIED_DATA.experience.map((e) => `${e.company} as ${e.role} (${e.period}): ${e.details}${e.highlights ? ` Highlights: ${e.highlights.join(" ")}` : ""}`).join("; ")}
     PROJECTS: ${UNIFIED_DATA.projects.map((p) => `${p.name} (${p.category}) using ${p.tech} - Problem: ${p.problem} Solution: ${p.solution} Impact: ${p.impact} (Live: ${p.link}${p.repo ? `, Repo: ${p.repo}` : ""})`).join("; ")}
-    CREDENTIALS: ${UNIFIED_DATA.credentials.map((c) => `${c.title} by ${c.issuer} (${c.id})`).join("; ")}
+    CREDENTIALS: ${UNIFIED_DATA.credentials.map((c) => `${c.title} by ${c.issuer} (${c.id}${c.isBadge ? ", Credly Digital Badge" : ""})`).join("; ")}
   `;
 };

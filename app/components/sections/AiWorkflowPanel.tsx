@@ -1,7 +1,9 @@
 "use client";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { SiGithub } from "react-icons/si";
 import {
+  ArrowUpRight,
   BookOpenCheck,
   Check,
   Copy,
@@ -85,6 +87,61 @@ export default function AiWorkflowPanel({ onAskAi }: AiWorkflowPanelProps) {
               </button>
             );
           })}
+        </div>
+      </div>
+
+      {/* ARCRAILS LIVE WORKFLOW VAULT SPOTLIGHT */}
+      <div className="relative overflow-hidden p-5 rounded-2xl bg-linear-to-r from-sky-500/12 via-slate-800/80 to-slate-900/90 border border-sky-400/40 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shadow-lg shadow-slate-950/25">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-sky-400/70 to-transparent" />
+
+        <div className="flex items-start gap-4 min-w-0">
+          <div className="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">
+            <Layers size={20} />
+          </div>
+          <div className="min-w-0 space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-display text-base sm:text-lg font-bold text-slate-50">
+                {workflow.vault.name}
+              </span>
+              <span className="font-mono text-[10px] font-semibold text-sky-300 bg-sky-500/12 border border-sky-400/30 px-2 py-0.5 rounded-md">
+                {workflow.vault.badge}
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+              {workflow.vault.description}
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-0.5">
+              {workflow.vault.highlights.map((item) => (
+                <span
+                  key={item}
+                  className="px-2.5 py-0.5 rounded-md bg-slate-900/85 border border-slate-700/75 font-mono text-[11px] text-slate-200"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href={workflow.vault.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900/85 border border-slate-700/75 hover:border-sky-400/60 text-slate-200 hover:text-sky-200 text-xs font-semibold transition-all"
+          >
+            <SiGithub size={14} />
+            <span>Code</span>
+          </a>
+          <a
+            href={workflow.vault.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500/20 border border-amber-400/55 hover:bg-amber-500/30 text-amber-200 hover:text-amber-100 text-xs font-semibold transition-all"
+          >
+            <span>Open ArcRails</span>
+            <ArrowUpRight size={14} />
+          </a>
         </div>
       </div>
 
